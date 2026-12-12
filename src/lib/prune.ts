@@ -43,7 +43,7 @@ export async function chat(
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: process.env.PRUNE_MODEL || "gemini-2.5-flash-lite",
+      model: process.env.PRUNE_MODEL || "gemini-3.5-flash-lite",
       messages,
       max_tokens: opts.maxTokens ?? 300,
       temperature: opts.temperature ?? 0.4,
@@ -52,6 +52,9 @@ export async function chat(
   });
   const body = (await res.json().catch(() => ({}))) as {
     choices?: { message?: { content?: string } }[];
+    // For Gemini models the gateway returns Gemini's native shape, not OpenAI's.
+    candidates?: { content?: { parts?: { text?: string }[] } }[];
+    modelVersion?: string;
     model?: string;
     prune_metadata?: PruneReceipt;
     error?: { message?: string } | string;
@@ -60,9 +63,10 @@ export async function chat(
     const msg = typeof body.error === "string" ? body.error : body.error?.message || `Prune failed (${res.status})`;
     throw new PruneError(msg, res.status);
   }
+  const geminiText = body.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
   return {
-    content: body.choices?.[0]?.message?.content ?? "",
-    model: body.model ?? null,
+    content: body.choices?.[0]?.message?.content ?? geminiText,
+    model: body.model ?? body.modelVersion ?? null,
     receipt: body.prune_metadata ?? null,
   };
 }

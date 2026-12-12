@@ -19,6 +19,8 @@ export function allow(key: string, limit = 40, windowMs = 60_000): boolean {
 }
 
 export function clientKey(req: Request, route: string): string {
-  const fwd = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return `${route}:${fwd || "local"}`;
+  // The platform proxy appends the real client address last; the first entry can be forged by the caller.
+  const real = req.headers.get("x-real-ip")?.trim();
+  const fwd = req.headers.get("x-forwarded-for")?.split(",").pop()?.trim();
+  return `${route}:${real || fwd || "local"}`;
 }

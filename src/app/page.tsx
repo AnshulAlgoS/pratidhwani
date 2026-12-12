@@ -5,6 +5,7 @@ import { startRecording, type Recorder } from "@/lib/audio";
 import { LANGUAGES, LEVELS, getPassage, languageOf, nextLevel, levelFromPasses, type Level } from "@/lib/passages";
 import { scoreReading, tokenize, type ReadingScore, type WordStatus } from "@/lib/scoring";
 import { loadSessions, saveSession } from "@/lib/store";
+import { Hero } from "@/components/Hero";
 
 type Phase = "idle" | "recording" | "scoring" | "done";
 interface Practice {
@@ -14,10 +15,10 @@ interface Practice {
 }
 
 const STATUS_STYLE: Record<WordStatus, string> = {
-  correct: "bg-emerald-100 text-emerald-900",
-  close: "bg-amber-100 text-amber-900",
-  wrong: "bg-rose-100 text-rose-900",
-  missed: "bg-stone-200 text-stone-500 line-through",
+  correct: "correct",
+  close: "close",
+  wrong: "wrong",
+  missed: "missed",
 };
 const STATUS_LABEL: Record<WordStatus, string> = {
   correct: "read correctly",
@@ -59,6 +60,8 @@ export default function ReaderPage() {
     if (mine.length === 0) return;
     const passed: Partial<Record<Level, boolean>> = {};
     mine.forEach((s) => s.passed && (passed[s.level] = true));
+    // Suggesting a level from this device's saved history is a sync from an external store (localStorage).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLevel(nextLevel(levelFromPasses(passed)));
   }, [name, language]);
 
@@ -182,31 +185,31 @@ export default function ReaderPage() {
   }, [score, level]);
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
-        <h1 className="text-2xl font-bold">Read aloud, get instant help</h1>
-        <p className="mt-1 text-stone-600">
-          The child reads the passage. The app listens, shows which words need practice and teaches the next step, so
-          the teacher can keep teaching the other class.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+    <>
+      <Hero
+        title="Read aloud. Get instant help."
+        sub="The child reads, the app listens, marks every word and teaches the next step, so the teacher can keep teaching the other class."
+      />
+      <div className="mx-auto max-w-5xl space-y-7 px-4 py-8">
+      <section className="card3d p-4">
+        <div className="flex flex-wrap gap-2 text-xs">
           <Chip ok={status?.gnani}>Gnani voice {status?.gnani ? "connected" : "not connected (demo read still works)"}</Chip>
           <Chip ok={status?.prune}>Prune gateway {status?.prune ? "connected" : "not connected (drill fallback)"}</Chip>
         </div>
       </section>
 
-      <section className="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200 sm:grid-cols-3">
-        <label className="text-sm font-medium">
+      <section className="card3d grid gap-5 p-5 sm:grid-cols-3">
+        <label className="text-sm font-bold">
           Student name
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={40}
             placeholder="First name only"
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="field mt-1"
           />
         </label>
-        <label className="text-sm font-medium">
+        <label className="text-sm font-bold">
           Language
           <select
             value={language}
@@ -215,7 +218,7 @@ export default function ReaderPage() {
               setLanguage(e.target.value);
               reset();
             }}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2"
+            className="field mt-1"
           >
             {LANGUAGES.map((l) => (
               <option key={l.code} value={l.code}>
@@ -224,9 +227,9 @@ export default function ReaderPage() {
             ))}
           </select>
         </label>
-        <div className="text-sm font-medium">
+        <div className="text-sm font-bold">
           Level
-          <div className="mt-1 flex gap-1">
+          <div className="mt-1 flex gap-2">
             {LEVELS.map((l) => (
               <button
                 key={l}
@@ -234,9 +237,8 @@ export default function ReaderPage() {
                   setLevel(l);
                   reset();
                 }}
-                className={`flex-1 rounded-lg border px-2 py-2 capitalize ${
-                  level === l ? "border-stone-900 bg-stone-900 text-white" : "border-stone-300 bg-white"
-                }`}
+                className={`key3d flex-1 px-2 py-2 capitalize ${level === l ? "on" : ""}`}
+                style={{ ["--depth" as string]: "5px" }}
               >
                 {l}
               </button>
@@ -245,20 +247,20 @@ export default function ReaderPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
-        <div className="mb-3 flex items-center justify-between text-sm text-stone-500">
+      <section className="card3d tilt p-6">
+        <div className="mb-3 flex items-center justify-between text-sm font-bold">
           <span>
             {lang?.native} · {level}
           </span>
-          <button onClick={() => speak(passage)} className="rounded-full border border-stone-300 px-3 py-1 hover:bg-stone-100">
+          <button onClick={() => speak(passage)} className="key3d yellow px-3 py-1" style={{ ["--depth" as string]: "4px" }}>
             🔊 Hear it read
           </button>
         </div>
 
         {score ? (
-          <p className="passage flex flex-wrap gap-x-2 text-3xl sm:text-4xl" aria-label="Scored reading">
+          <p className="passage tiles flex flex-wrap gap-x-3 gap-y-2 text-3xl sm:text-4xl" aria-label="Scored reading">
             {score.words.map((w, i) => (
-              <span key={i} className={`rounded-md px-1.5 ${STATUS_STYLE[w.status]}`} title={STATUS_LABEL[w.status]}>
+              <span key={i} className={`tile ${STATUS_STYLE[w.status]}`} style={{ ["--i" as string]: i }} title={STATUS_LABEL[w.status]}>
                 {w.expected}
               </span>
             ))}
@@ -271,46 +273,44 @@ export default function ReaderPage() {
           <button
             onClick={toggleRecord}
             disabled={phase === "scoring"}
-            className={`rounded-full px-6 py-3 text-lg font-semibold text-white disabled:opacity-50 ${
-              phase === "recording" ? "bg-rose-600" : "bg-emerald-700"
-            }`}
+            className={`key3d px-7 py-3 text-lg ${phase === "recording" ? "rec live" : "orange"}`}
           >
             {phase === "recording" ? "■ Stop" : phase === "scoring" ? "Listening…" : "🎤 Read aloud"}
           </button>
-          <button onClick={demoRead} disabled={phase === "scoring" || phase === "recording"} className="rounded-full border border-stone-300 px-4 py-3 text-sm font-medium hover:bg-stone-100 disabled:opacity-50">
+          <button onClick={demoRead} disabled={phase === "scoring" || phase === "recording"} className="key3d px-4 py-3 text-sm" style={{ ["--depth" as string]: "5px" }}>
             Demo read (no microphone)
           </button>
-          {voiceNote && <span className="text-xs text-stone-500">{voiceNote}</span>}
+          {voiceNote && <span className="text-xs font-semibold">{voiceNote}</span>}
         </div>
-        {phase === "recording" && <p className="mt-3 text-sm text-rose-700">Recording… read the passage, then press Stop (max 28 seconds).</p>}
-        {error && <p className="mt-3 rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">{error}</p>}
+        {phase === "recording" && <p className="mt-4 text-sm font-bold text-[var(--rose)]">Recording… read the passage, then press Stop (max 28 seconds).</p>}
+        {error && <p className="mt-4 rounded-2xl bg-[#ffd0cc] p-3 text-sm font-semibold" role="alert">{error}</p>}
       </section>
 
       {score && (
-        <section className="space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200">
+        <section className="card3d space-y-4 p-6">
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
-            <h2 className="text-xl font-bold">{score.passed ? "Well read! ✅" : "Let's practise a little more"}</h2>
-            <span className="text-stone-600">Accuracy {Math.round(score.accuracy * 100)}%</span>
-            {score.wpm !== null && <span className="text-stone-600">{score.wpm} words/min</span>}
-            {mode === "demo" && <span className="rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-900">demo read, not a real child</span>}
+            <h2 className="serif text-3xl">{score.passed ? "Well read! ✅" : "Let's practise a little more"}</h2>
+            <span className="chip">Accuracy {Math.round(score.accuracy * 100)}%</span>
+            {score.wpm !== null && <span className="chip">{score.wpm} words/min</span>}
+            {mode === "demo" && <span className="chip" >demo read, not a real child</span>}
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
             {(Object.keys(STATUS_STYLE) as WordStatus[]).map((s) => (
-              <span key={s} className={`rounded px-2 py-0.5 ${STATUS_STYLE[s]}`}>
+              <span key={s} className={`chip ${STATUS_STYLE[s] === "correct" ? "ok" : ""}`} style={s === "close" ? { background: "var(--yellow)" } : s === "wrong" ? { background: "#f5b5b0" } : s === "missed" ? { background: "#d8d5ca", textDecoration: "line-through" } : undefined}>
                 {STATUS_LABEL[s]}
               </span>
             ))}
           </div>
-          <p className="text-sm text-stone-500">
-            Heard: <span className="text-stone-700">{heard || "(nothing)"}</span>
+          <p className="text-sm font-semibold">
+            Heard: <span className="font-normal">{heard || "(nothing)"}</span>
           </p>
 
           {score.practiceWords.length > 0 && (
             <div>
-              <h3 className="font-semibold">Words to practise: tap to hear them</h3>
+              <h3 className="font-bold">Words to practise: tap to hear them</h3>
               <div className="mt-2 flex flex-wrap gap-2">
                 {[...new Set(score.practiceWords)].map((w) => (
-                  <button key={w} onClick={() => speak(w)} className="rounded-full border border-stone-300 px-4 py-2 text-xl hover:bg-stone-100">
+                  <button key={w} onClick={() => speak(w)} className="key3d yellow px-4 py-2 text-xl" style={{ ["--depth" as string]: "5px" }}>
                     🔊 {w}
                   </button>
                 ))}
@@ -320,9 +320,9 @@ export default function ReaderPage() {
 
           {practice && practice.sentences.length > 0 && (
             <div>
-              <h3 className="font-semibold">
+              <h3 className="font-bold">
                 Practice sentences{" "}
-                <span className="text-xs font-normal text-stone-500">
+                <span className="chip ml-1 font-normal">
                   {practice.source === "prune" ? "written through Prune" : "word drill"}
                   {practice.receipt?.routed_model ? ` · ${practice.receipt.routed_model}` : ""}
                   {typeof practice.receipt?.tokens_saved === "number" ? ` · ${practice.receipt.tokens_saved} tokens saved` : ""}
@@ -330,9 +330,9 @@ export default function ReaderPage() {
               </h3>
               <ul className="mt-2 space-y-2">
                 {practice.sentences.map((s) => (
-                  <li key={s} className="flex items-center justify-between gap-3 rounded-lg bg-stone-50 px-4 py-3 text-2xl">
+                  <li key={s} className="soft flex items-center justify-between gap-3 px-4 py-3 text-2xl">
                     <span className="passage">{s}</span>
-                    <button onClick={() => speak(s)} className="shrink-0 rounded-full border border-stone-300 px-3 py-1 text-sm hover:bg-white">
+                    <button onClick={() => speak(s)} className="key3d yellow shrink-0 px-3 py-1 text-sm" style={{ ["--depth" as string]: "4px" }}>
                       🔊
                     </button>
                   </li>
@@ -347,20 +347,21 @@ export default function ReaderPage() {
                 if (nextSuggestion) setLevel(nextSuggestion);
                 reset();
               }}
-              className="rounded-full bg-stone-900 px-5 py-2 font-medium text-white"
+              className="key3d navy px-5 py-2"
             >
               {score.passed && nextSuggestion !== level ? `Next: ${nextSuggestion} →` : "Try again"}
             </button>
           </div>
         </section>
       )}
-    </div>
+      </div>
+    </>
   );
 }
 
 function Chip({ ok, children }: { ok?: boolean; children: React.ReactNode }) {
   return (
-    <span className={`rounded-full px-3 py-1 ${ok ? "bg-emerald-100 text-emerald-900" : "bg-stone-200 text-stone-700"}`}>
+    <span className={`chip ${ok ? "ok" : "off"}`}>
       {children}
     </span>
   );

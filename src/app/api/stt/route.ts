@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { GnaniError, gnaniConfigured, isGnaniLang, transcribe } from "@/lib/gnani";
+import { guard } from "@/lib/guard";
 import { allow, clientKey } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
@@ -14,6 +15,8 @@ function looksLikeWav(buf: ArrayBuffer): boolean {
 }
 
 export async function POST(req: Request) {
+  const blocked = guard(req, 2101248);
+  if (blocked) return blocked;
   if (!allow(clientKey(req, "stt"))) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   }
@@ -46,7 +49,8 @@ export async function POST(req: Request) {
     return NextResponse.json(result);
   } catch (e) {
     if (e instanceof GnaniError) {
-      return NextResponse.json({ error: e.message }, { status: e.status >= 400 && e.status < 600 ? e.status : 502 });
+      console.error("stt upstream error", e.status);
+      return NextResponse.json({ error: "Could not transcribe the recording" }, { status: e.status === 429 ? 429 : 502 });
     }
     return NextResponse.json({ error: "Speech service unavailable" }, { status: 502 });
   }

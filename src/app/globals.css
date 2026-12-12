@@ -1,12 +1,432 @@
 @import "tailwindcss";
 
+/* Pratidhwani look: "echo". Night-indigo hero with ripples travelling outward, soft clay-3D cards and keys,
+   marigold / coral / mint accents. All 3D is plain CSS (perspective, preserve-3d), so no extra download. */
+:root {
+  --ink: #1c1847;
+  --navy: #1c1847; /* alias used by older class names */
+  --night: #141036;
+  --bg: #f3f0fb;
+  --cream: #f3f0fb;
+  --paper: #ffffff;
+  --yellow: #ffb627; /* marigold */
+  --orange: #ff6b57; /* coral */
+  --mint: #2ec4a6;
+  --sky: #7a8cff;
+  --rose: #e5484d;
+  --burnt: #5b3df5;
+}
+
 body {
-  /* System fonts render Devanagari, Tamil and Bengali well without a download. */
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 500px at 105% 8%, rgba(122, 140, 255, 0.22), transparent 60%),
+    radial-gradient(700px 480px at -10% 60%, rgba(255, 182, 39, 0.18), transparent 60%),
+    radial-gradient(800px 500px at 60% 115%, rgba(46, 196, 166, 0.16), transparent 60%);
+  background-attachment: fixed;
   font-family:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil",
-    "Noto Sans Bengali", "Kohinoor Devanagari", "Tamil Sangam MN", "Kohinoor Bangla", sans-serif;
+    "Noto Sans Bengali", "Noto Sans Oriya", "Oriya Sangam MN", "Kohinoor Devanagari", "Tamil Sangam MN", "Kohinoor Bangla", sans-serif;
+}
+
+.serif {
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif Devanagari", serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .passage {
   line-height: 1.9;
+}
+
+/* ---------- soft clay cards ---------- */
+.card3d,
+.soft {
+  background: var(--paper);
+  border: 1px solid rgba(28, 24, 71, 0.08);
+  border-radius: 26px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 2px 4px rgba(28, 24, 71, 0.05),
+    0 14px 30px -10px rgba(28, 24, 71, 0.22);
+}
+.card3d {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.3s;
+  transform-style: preserve-3d;
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (hover: hover) {
+  .card3d.tilt:hover {
+    transform: perspective(1100px) rotateX(2deg) rotateY(-2.5deg) translateZ(10px);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 30px 50px -18px rgba(28, 24, 71, 0.35);
+  }
+}
+.scene {
+  perspective: 800px;
+}
+.lift {
+  transition: transform 0.25s;
+}
+.lift:hover {
+  transform: perspective(700px) rotateX(5deg) rotateY(-5deg) translateZ(8px);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(12deg) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- clay keys (buttons) ---------- */
+.key3d {
+  --depth: 6px;
+  --face: #ffffff;
+  --edge: #cfc9ec;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 0;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--face) 82%, white), var(--face));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 var(--depth) 0 var(--edge),
+    0 calc(var(--depth) + 8px) 16px -4px rgba(28, 24, 71, 0.35);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.key3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 calc(var(--depth) + 2px) 0 var(--edge),
+    0 calc(var(--depth) + 12px) 20px -4px rgba(28, 24, 71, 0.4);
+}
+.key3d:active:not(:disabled),
+.key3d.on {
+  transform: translateY(var(--depth));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 0 0 var(--edge),
+    0 2px 6px rgba(28, 24, 71, 0.3);
+}
+.key3d:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.key3d.orange {
+  --face: var(--orange);
+  --edge: #c9402e;
+  color: #fff;
+}
+.key3d.yellow {
+  --face: var(--yellow);
+  --edge: #c98a00;
+}
+.key3d.navy {
+  --face: #3a33a0;
+  --edge: #14103a;
+  color: #fff;
+}
+.key3d.rec {
+  --face: var(--rose);
+  --edge: #9c2328;
+  color: #fff;
+}
+.key3d.rec.live {
+  animation: pulse 1.2s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 var(--depth) 0 var(--edge), 0 0 0 0 rgba(229, 72, 77, 0.55);
+  }
+  100% {
+    box-shadow: 0 var(--depth) 0 var(--edge), 0 0 0 22px rgba(229, 72, 77, 0);
+  }
+}
+.key3d.on {
+  --face: #3a33a0;
+  --edge: #14103a;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--burnt);
+  outline-offset: 3px;
+}
+
+.field {
+  width: 100%;
+  background: #fff;
+  border: 1px solid rgba(28, 24, 71, 0.15);
+  border-radius: 16px;
+  padding: 0.6rem 0.85rem;
+  box-shadow: 0 2px 5px rgba(28, 24, 71, 0.08) inset;
+}
+
+/* ---------- word tiles that flip up when a read is scored ---------- */
+.tiles {
+  perspective: 900px;
+}
+.tile {
+  --edge: #8bbfa8;
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 6px 0 var(--edge),
+    0 12px 14px -6px rgba(28, 24, 71, 0.3);
+  transform-origin: 50% 100%;
+  animation: flip 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+  transition: transform 0.15s;
+  margin-bottom: 6px;
+}
+.tile:hover {
+  transform: translateY(-4px) rotateX(-10deg);
+}
+.tile.correct {
+  background: linear-gradient(180deg, #d4f5e8, #a8ebd0);
+  --edge: #5cbf9c;
+}
+.tile.close {
+  background: linear-gradient(180deg, #ffe7a6, #ffcb55);
+  --edge: #d69a14;
+}
+.tile.wrong {
+  background: linear-gradient(180deg, #ffd0cc, #ff9d96);
+  --edge: #d9544b;
+}
+.tile.missed {
+  background: linear-gradient(180deg, #ecebf3, #d7d5e4);
+  --edge: #a9a6bf;
+  color: #77748f;
+  text-decoration: line-through;
+}
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: rotateX(-100deg) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- hero: night sky with echo rings travelling outward in 3D ---------- */
+.hero {
+  position: relative;
+  color: #fff;
+  background:
+    radial-gradient(600px 360px at 80% 40%, rgba(122, 140, 255, 0.45), transparent 65%),
+    radial-gradient(500px 300px at 10% 100%, rgba(255, 107, 87, 0.28), transparent 65%),
+    linear-gradient(160deg, #2a1f78 0%, var(--night) 70%);
+  overflow: hidden;
+  border-radius: 0 0 44px 44px;
+  box-shadow: 0 24px 40px -22px rgba(20, 16, 54, 0.6);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.4px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
+  opacity: 0.35;
+}
+.stage {
+  perspective: 800px;
+  position: relative;
+}
+.slab {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  transform: rotateX(var(--rx, 58deg)) rotateZ(var(--rz, 0deg));
+}
+.echo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 0 24px rgba(122, 140, 255, 0.8),
+    0 0 24px rgba(122, 140, 255, 0.5) inset;
+  animation: echo 4.2s ease-out infinite;
+  animation-delay: calc(var(--n) * 0.84s);
+  opacity: 0;
+}
+.echo:nth-child(2n) {
+  border-color: var(--yellow);
+  box-shadow: 0 0 22px rgba(255, 182, 39, 0.7);
+}
+.echo:nth-child(3n) {
+  border-color: #ff9d8f;
+  box-shadow: 0 0 22px rgba(255, 107, 87, 0.7);
+}
+@keyframes echo {
+  0% {
+    transform: translateZ(0) scale(0.28);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateZ(70px) scale(1.15);
+    opacity: 0;
+  }
+}
+.orb {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 34%;
+  height: 34%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: radial-gradient(circle at 32% 28%, #fff3c4, var(--yellow) 55%, #e08a00);
+  box-shadow:
+    0 0 40px rgba(255, 182, 39, 0.75),
+    0 10px 0 #b66f00;
+  transform: translateZ(40px) rotateX(-58deg);
+  animation: bob 3s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateZ(58px) rotateX(-58deg);
+  }
+}
+.wave {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  height: 34px;
+}
+.wave i {
+  display: block;
+  width: 7px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--yellow), var(--orange));
+  animation: bar 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 0.12s);
+}
+@keyframes bar {
+  0%,
+  100% {
+    height: 8px;
+  }
+  50% {
+    height: 32px;
+  }
+}
+
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  background: #ebe7fb;
+  color: var(--ink);
+}
+.chip.ok {
+  background: #c9f2e3;
+  color: #0b5a45;
+}
+.chip.off {
+  background: #e7e5ee;
+  color: #5b5873;
+}
+.chip.glass {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(28, 24, 71, 0.08);
+}
+
+/* ---------- footer ---------- */
+.foot {
+  position: relative;
+  margin-top: 4rem;
+  color: #d9d6f5;
+  background: linear-gradient(180deg, #1f1a5c, var(--night));
+  border-radius: 44px 44px 0 0;
+  overflow: hidden;
+}
+.foot a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+}
+.foot a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.foot .rippleline {
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  opacity: 0.55;
+}
+.foot .rippleline i {
+  flex: 1;
+  border-radius: 99px 99px 0 0;
+  background: linear-gradient(180deg, var(--yellow), rgba(255, 107, 87, 0.2));
+  animation: bar2 3s ease-in-out infinite;
+  animation-delay: calc(var(--k) * 0.09s);
+}
+@keyframes bar2 {
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card3d,
+  .tile,
+  .echo,
+  .orb,
+  .wave i,
+  .rippleline i,
+  .key3d.rec.live {
+    animation: none;
+  }
+  .echo {
+    opacity: 0.5;
+  }
+  .slab {
+    transition: none;
+  }
 }

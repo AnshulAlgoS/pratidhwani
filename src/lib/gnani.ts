@@ -14,21 +14,20 @@
 
 const BASE = process.env.GNANI_BASE_URL || "https://api.vachana.ai";
 
-/** Languages Gnani lists for its STT/TTS client. Odia is not in this list. */
-export const GNANI_LANGS = [
-  "hi-IN",
-  "en-IN",
-  "ta-IN",
-  "te-IN",
-  "kn-IN",
-  "ml-IN",
-  "mr-IN",
-  "bn-IN",
-  "gu-IN",
-  "pa-IN",
-] as const;
+export { GNANI_LANGS } from "./gnani-langs";
+import { GNANI_LANGS } from "./gnani-langs";
 
 export type GnaniLang = (typeof GNANI_LANGS)[number];
+
+/** timbre-v3.0 requires a voice. These names come from Gnani's own error listing and were checked to return audio. */
+const DEFAULT_VOICE: Partial<Record<GnaniLang | "or-IN", string>> = {
+  "hi-IN": "Shivani",
+  "ta-IN": "Lakshmi",
+  "bn-IN": "Sohini",
+  "en-IN": "Shivani",
+  "or-IN": "Sohini",
+};
+const FALLBACK_VOICE = "Shivani";
 
 export function isGnaniLang(code: string): code is GnaniLang {
   return (GNANI_LANGS as readonly string[]).includes(code);
@@ -94,13 +93,13 @@ export async function transcribe(wav: Blob, language: GnaniLang): Promise<Transc
 
 export async function speak(
   text: string,
-  language: GnaniLang,
+  language: GnaniLang | "or-IN",
 ): Promise<{ audio: ArrayBuffer; contentType: string }> {
   const key = process.env.GNANI_API_KEY;
   if (!key) throw new GnaniError("GNANI_API_KEY is not set", 503);
 
   const model = process.env.GNANI_TTS_MODEL || "timbre-v3.0";
-  const voice = process.env.GNANI_TTS_VOICE || "";
+  const voice = process.env.GNANI_TTS_VOICE || DEFAULT_VOICE[language] || FALLBACK_VOICE;
 
   const call = (withVoice: boolean) =>
     fetch(`${BASE}/api/v1/tts/inference`, {
@@ -118,7 +117,7 @@ export async function speak(
 
   let res = await call(true);
   // A voice name that belongs to the other model's catalogue is rejected with 400.
-  if (res.status === 400 && voice) res = await call(false);
+  if (res.status === 400 && process.env.GNANI_TTS_VOICE) res = await call(false);
   if (!res.ok) {
     const body = (await res.json().catch(() => ({}))) as { message?: string };
     throw new GnaniError(body.message || `Gnani TTS failed (${res.status})`, res.status);

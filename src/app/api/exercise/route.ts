@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { buildMessages, cleanPracticeWords, fallbackSentences, parseSentences } from "@/lib/exercise";
 import { languageOf } from "@/lib/passages";
 import { PruneError, chat, pruneConfigured } from "@/lib/prune";
+import { guard } from "@/lib/guard";
 import { allow, clientKey } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
@@ -9,6 +10,8 @@ export const dynamic = "force-dynamic";
 
 /** Practice sentences for the words a child struggled with, written via the Prune gateway. */
 export async function POST(req: Request) {
+  const blocked = guard(req, 2048);
+  if (blocked) return blocked;
   if (!allow(clientKey(req, "exercise"), 20)) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429 });
   }
