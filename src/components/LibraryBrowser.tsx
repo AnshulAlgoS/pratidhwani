@@ -79,9 +79,9 @@ export function LibraryBrowser({ chapters }: { chapters: ChapterMeta[] }) {
                     <span className="chip">{c.subject}</span>
                     <span className="chip off">{c.language === "or-IN" ? "ଓଡ଼ିଆ" : "English"}</span>
                   </div>
-                  <h3 className="serif text-2xl leading-snug">
+                  <h2 className="serif text-2xl leading-snug">
                     {c.no}. {c.title}
-                  </h3>
+                  </h2>
                   <p className="text-sm">
                     {c.chunkCount} short passages · {c.source}
                   </p>

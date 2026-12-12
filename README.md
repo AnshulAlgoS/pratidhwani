@@ -34,7 +34,30 @@ The passages are drafts written during the hackathon and need review by a native
 | Gnani | `src/lib/gnani.ts`, `/api/stt` (read-aloud transcription), `/api/tts` (say the word correctly) |
 | Prune | `src/lib/prune.ts`, `/api/exercise`: every LLM call goes through the gateway; the receipt (routed model, tokens saved) is shown in the UI |
 | ArgosX | Input validation on every route, upload size and magic-byte checks, rate limiting, security headers (`next.config.ts`), no audio stored |
-| Graphify | Not connected yet. To do before submission: connect this repository to Graphify and note how it was used |
+| Graphify | Repository indexed on Graphify and queried through its MCP server; local graph in `graphify-out/`. See below |
+
+## Graphify
+
+Two graphs of this codebase exist:
+
+- **Hosted**: `AnshulAlgoS/pratidhwani` is indexed on Graphify (227 nodes, 419 edges, 15 communities, built from commit
+  `7c1ef53`). The Graphify MCP server (`https://api.graphify.com/mcp`) is connected to Claude Code, so questions about
+  the code were answered from the graph instead of by grepping.
+- **Local**: the Graphify CLI graph is in `graphify-out/` (253 nodes, 504 edges, `graph.html`,
+  `GRAPH_REPORT.md`). It also covers docs and config, hence the larger count.
+
+Questions asked of the hosted graph, and what it found:
+
+| Question | Finding |
+|---|---|
+| What depends on `src/lib/guard.ts`? | Exactly four files import and call `guard()`: the `/api/exercise`, `/api/explain`, `/api/stt` and `/api/tts` routes. A change to it touches every route that accepts a request body, so it is the ArgosX hot spot. `/api/status` does not use it. |
+| Which API routes does `StudyClient` call? | `/api/status` (is Gnani connected), `/api/tts` (say a word), `/api/stt` (transcribe the recording) and `/api/explain` (explain or quiz). It does not call `/api/exercise`. |
+| Where is `scoring.ts` used? | `StudyClient.tsx`, `app/page.tsx` and `lib/exercise.ts` import it (`scoreReading`, `tokenize`, `normalize`), plus `scoring.test.ts`. `scoreReading` itself calls only `similarity` and `tokenize`. |
+| Is the scoring code tested? | `scoring.test.ts` calls `scoreReading`, `normalize`, `similarity` and `tokenize`. |
+
+Limits we saw: the graph links a component to an API route only where the route is named in code, so the
+`fetch("/api/...")` calls in `StudyClient` showed up in the function body, not as graph edges. `graphify_impact` on
+`scoreReading` listed only what it calls, not who calls it, so we used `graphify_file_neighbors` for dependents.
 
 ## Privacy
 

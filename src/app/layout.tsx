@@ -6,6 +6,15 @@ export const metadata: Metadata = {
   title: "Pratidhwani: the second teacher",
   description:
     "A voice-first second teacher for single-teacher and multigrade classrooms. Children read aloud, the app listens, scores and teaches the next step; the teacher gets a daily plan.",
+  metadataBase: new URL("https://pratidhwani-ivory.vercel.app"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Pratidhwani: the second teacher",
+    description: "Children read aloud, the app listens, scores word by word and teaches the next step.",
+    url: "/",
+    siteName: "Pratidhwani",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -150,7 +150,7 @@ export function StudyClient({ chapter }: { chapter: Chapter }) {
               </span>
               <span>{doneCount} read well</span>
             </div>
-            <div className="h-4 overflow-hidden rounded-full bg-[#ebe7fb]" role="progressbar" aria-valuenow={doneCount} aria-valuemax={total}>
+            <div className="h-4 overflow-hidden rounded-full bg-[#ebe7fb]" role="progressbar" aria-label="Passages read in this chapter" aria-valuemin={0} aria-valuenow={doneCount} aria-valuemax={total}>
               <div className="h-full rounded-full bg-gradient-to-r from-[var(--mint)] to-[var(--yellow)] transition-all" style={{ width: `${(doneCount / total) * 100}%` }} />
             </div>
           </div>
