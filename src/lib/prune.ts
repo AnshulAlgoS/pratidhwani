@@ -1,0 +1,68 @@
+/**
+ * Every LLM call in this app goes through the Prune gateway
+ * (OpenAI-compatible: one base URL, one Prune key). Provider keys live in
+ * Prune's vault, never in this repo or the browser.
+ */
+
+const BASE = process.env.PRUNE_BASE_URL || "https://api.withprune.com/v1";
+
+export const pruneConfigured = () => Boolean(process.env.PRUNE_API_KEY);
+
+export interface PruneReceipt {
+  cache_hit?: boolean;
+  original_model?: string;
+  routed_model?: string;
+  tokens_saved?: number;
+  receipt_signature?: string;
+  [k: string]: unknown;
+}
+
+export interface ChatResult {
+  content: string;
+  model: string | null;
+  receipt: PruneReceipt | null;
+}
+
+export class PruneError extends Error {
+  constructor(
+    message: string,
+    public status: number,
+  ) {
+    super(message);
+  }
+}
+
+export async function chat(
+  messages: { role: "system" | "user" | "assistant"; content: string }[],
+  opts: { maxTokens?: number; temperature?: number } = {},
+): Promise<ChatResult> {
+  const key = process.env.PRUNE_API_KEY;
+  if (!key) throw new PruneError("PRUNE_API_KEY is not set", 503);
+
+  const res = await fetch(`${BASE}/chat/completions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: process.env.PRUNE_MODEL || "gemini-2.5-flash-lite",
+      messages,
+      max_tokens: opts.maxTokens ?? 300,
+      temperature: opts.temperature ?? 0.4,
+    }),
+    signal: AbortSignal.timeout(30_000),
+  });
+  const body = (await res.json().catch(() => ({}))) as {
+    choices?: { message?: { content?: string } }[];
+    model?: string;
+    prune_metadata?: PruneReceipt;
+    error?: { message?: string } | string;
+  };
+  if (!res.ok) {
+    const msg = typeof body.error === "string" ? body.error : body.error?.message || `Prune failed (${res.status})`;
+    throw new PruneError(msg, res.status);
+  }
+  return {
+    content: body.choices?.[0]?.message?.content ?? "",
+    model: body.model ?? null,
+    receipt: body.prune_metadata ?? null,
+  };
+}
