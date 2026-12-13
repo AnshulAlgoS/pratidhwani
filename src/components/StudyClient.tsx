@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ConceptMap } from "./ConceptMap";
+import { ReceiptBadge } from "./ReceiptBadge";
+import type { PruneReceipt } from "@/lib/prune";
 import { startRecording, type Recorder } from "@/lib/audio";
 import { isGnaniLang, isTtsLang } from "@/lib/gnani-langs";
 import type { Chapter } from "@/lib/library";
@@ -24,7 +26,7 @@ export function StudyClient({ chapter }: { chapter: Chapter }) {
   const [score, setScore] = useState<ReadingScore | null>(null);
   const [done, setDone] = useState<Record<number, boolean>>({});
   const [error, setError] = useState<string | null>(null);
-  const [ai, setAi] = useState<{ mode: "explain" | "quiz"; text: string } | null>(null);
+  const [ai, setAi] = useState<{ mode: "explain" | "quiz"; text: string; receipt: PruneReceipt | null } | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
   const [lang, setLang] = useState<Lang>(chapter.language === "or-IN" ? "or" : "en");
   const [gnani, setGnani] = useState(false);
@@ -127,7 +129,7 @@ export function StudyClient({ chapter }: { chapter: Chapter }) {
       const res = await fetch("/api/explain", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chapterId: chapter.id, index: i, mode, lang }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "AI helper unavailable");
-      setAi({ mode, text: data.text });
+      setAi({ mode, text: data.text, receipt: data.receipt ?? null });
     } catch (e) {
       setError(e instanceof Error ? e.message : "AI helper unavailable");
     } finally {
@@ -245,6 +247,7 @@ export function StudyClient({ chapter }: { chapter: Chapter }) {
             <div className="soft mt-4 whitespace-pre-line p-4 text-lg leading-relaxed">
               <span className="chip mb-2">{ai.mode === "explain" ? "Explanation" : "Quiz"} · written through Prune</span>
               <div className="passage">{ai.text}</div>
+              <p className="mt-2 text-sm"><ReceiptBadge receipt={ai.receipt} label="answered through Prune" /></p>
               {TTS_FOR[lang] && (
                 <button onClick={() => speak(ai.text, TTS_FOR[lang]!)} className="key3d yellow mt-3 px-4 py-1.5 text-sm" style={{ ["--depth" as string]: "4px" }}>
                   🔊 Read it to me

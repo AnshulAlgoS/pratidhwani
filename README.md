@@ -32,7 +32,7 @@ The passages are drafts written during the hackathon and need review by a native
 | Track | Where |
 |---|---|
 | Gnani | `src/lib/gnani.ts`, `/api/stt` (read-aloud transcription), `/api/tts` (say the word correctly) |
-| Prune | `src/lib/prune.ts`, `/api/exercise`: every LLM call goes through the gateway; the receipt (routed model, tokens saved) is shown in the UI |
+| Prune | `src/lib/prune.ts`, `/api/exercise`, `/api/explain`: every LLM call goes through the gateway with semantic-cache and per-feature headers. Each AI answer in the UI has a receipt panel (cache hit or miss, tokens saved, Shield scan, signing key id, signature). Only a fixed list of receipt fields reaches the browser (no tenant ids). Tested: the same passage asked twice gave a cache hit with 152 tokens saved. The signature is not verified inside the app; the panel links to Prune's verify page |
 | ArgosX | Input validation on every route, upload size and magic-byte checks, rate limiting, security headers (`next.config.ts`), no audio stored |
 | Graphify | Repository indexed on Graphify and queried through its MCP server; plus an in-product chapter concept map in Graphify's graph shape. See below |
 

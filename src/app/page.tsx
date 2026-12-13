@@ -6,12 +6,14 @@ import { LANGUAGES, LEVELS, getPassage, languageOf, nextLevel, levelFromPasses, 
 import { scoreReading, tokenize, type ReadingScore, type WordStatus } from "@/lib/scoring";
 import { loadSessions, saveSession } from "@/lib/store";
 import { Hero } from "@/components/Hero";
+import { ReceiptBadge } from "@/components/ReceiptBadge";
+import type { PruneReceipt } from "@/lib/prune";
 
 type Phase = "idle" | "recording" | "scoring" | "done";
 interface Practice {
   sentences: string[];
   source: string;
-  receipt: { routed_model?: string; tokens_saved?: number; cache_hit?: boolean } | null;
+  receipt: PruneReceipt | null;
 }
 
 const STATUS_STYLE: Record<WordStatus, string> = {
@@ -322,11 +324,7 @@ export default function ReaderPage() {
             <div>
               <h3 className="font-bold">
                 Practice sentences{" "}
-                <span className="chip ml-1 font-normal">
-                  {practice.source === "prune" ? "written through Prune" : "word drill"}
-                  {practice.receipt?.routed_model ? ` · ${practice.receipt.routed_model}` : ""}
-                  {typeof practice.receipt?.tokens_saved === "number" ? ` · ${practice.receipt.tokens_saved} tokens saved` : ""}
-                </span>
+                <ReceiptBadge receipt={practice.receipt} label={practice.source === "prune" ? "written through Prune" : "word drill"} />
               </h3>
               <ul className="mt-2 space-y-2">
                 {practice.sentences.map((s) => (

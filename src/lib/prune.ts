@@ -17,6 +17,20 @@ export interface PruneReceipt {
   [k: string]: unknown;
 }
 
+/** Only these receipt fields ever reach the browser (no tenant or org ids). */
+const RECEIPT_KEYS = [
+  "cache_hit", "cache_type", "tokens_saved", "cost_saved_usd", "original_tokens", "optimized_tokens",
+  "shield_content_scanned", "pii_entities_redacted", "feature_id", "receipt_model",
+  "receipt_signature", "receipt_signed_at", "receipt_signing_key_id", "receipt_request_id",
+] as const;
+
+function slimReceipt(m: PruneReceipt | undefined): PruneReceipt | null {
+  if (!m) return null;
+  const out: Record<string, unknown> = {};
+  for (const k of RECEIPT_KEYS) if (m[k] !== undefined) out[k] = m[k];
+  return out;
+}
+
 export interface ChatResult {
   content: string;
   model: string | null;
@@ -74,6 +88,6 @@ export async function chat(
   return {
     content: body.choices?.[0]?.message?.content ?? geminiText,
     model: body.model ?? body.modelVersion ?? null,
-    receipt: body.prune_metadata ?? null,
+    receipt: slimReceipt(body.prune_metadata),
   };
 }

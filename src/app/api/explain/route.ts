@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     );
     const text = result.content.trim().slice(0, 1200);
     if (!text) return NextResponse.json({ error: "No answer" }, { status: 502 });
-    return NextResponse.json({ text });
+    return NextResponse.json({ text, receipt: result.receipt });
   } catch (e) {
     const status = e instanceof PruneError && e.status === 429 ? 429 : 502;
     return NextResponse.json({ error: "AI helper unavailable" }, { status });
