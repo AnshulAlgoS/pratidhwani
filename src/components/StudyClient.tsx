@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { ConceptMap } from "./ConceptMap";
 import { startRecording, type Recorder } from "@/lib/audio";
 import { isGnaniLang, isTtsLang } from "@/lib/gnani-langs";
 import type { Chapter } from "@/lib/library";
@@ -155,6 +156,8 @@ export function StudyClient({ chapter }: { chapter: Chapter }) {
             </div>
           </div>
         </section>
+
+        <ConceptMap chapterId={chapter.id} onJump={(c) => { setI(c); setScore(null); setPhase("idle"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
 
         <section className="card3d tilt p-6">
           {score ? (

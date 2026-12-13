@@ -1,0 +1,1154 @@
+{
+ "ncert-7-sci-1": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Nutrients",
+    "chunk": 1,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "Autotrophs",
+    "chunk": 7,
+    "group": 0
+   },
+   {
+    "id": "n3",
+    "label": "Heterotrophs",
+    "chunk": 8,
+    "group": 0
+   },
+   {
+    "id": "n4",
+    "label": "Photosynthesis",
+    "chunk": 22,
+    "group": 1
+   },
+   {
+    "id": "n5",
+    "label": "Chlorophyll",
+    "chunk": 21,
+    "group": 1
+   },
+   {
+    "id": "n6",
+    "label": "Stomata",
+    "chunk": 16,
+    "group": 1
+   },
+   {
+    "id": "n7",
+    "label": "Parasites",
+    "chunk": 50,
+    "group": 2
+   },
+   {
+    "id": "n8",
+    "label": "Insectivorous Plants",
+    "chunk": 48,
+    "group": 2
+   },
+   {
+    "id": "n9",
+    "label": "Saprotrophs",
+    "chunk": 60,
+    "group": 2
+   },
+   {
+    "id": "n10",
+    "label": "Symbiosis",
+    "chunk": 71,
+    "group": 3
+   },
+   {
+    "id": "n11",
+    "label": "Rhizobium",
+    "chunk": 79,
+    "group": 3
+   }
+  ],
+  "links": [
+   {
+    "source": "n2",
+    "target": "n1",
+    "relation": "synthesise food for",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n1",
+    "relation": "depend on plants for",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n2",
+    "target": "n4",
+    "relation": "carry out",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n5",
+    "target": "n4",
+    "relation": "assists in",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n6",
+    "target": "n4",
+    "relation": "absorbs carbon dioxide for",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n7",
+    "target": "n1",
+    "relation": "take food from host",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n8",
+    "target": "n1",
+    "relation": "digest insects for",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n9",
+    "target": "n1",
+    "relation": "absorb nutrients from",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n10",
+    "target": "n1",
+    "relation": "share nutrients in",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n11",
+    "target": "n1",
+    "relation": "provide nitrogen to",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n11",
+    "target": "n10",
+    "relation": "exhibits relationship of",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n4",
+    "target": "n1",
+    "relation": "produces carbohydrates as",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ },
+ "ncert-7-sci-2": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Animal Nutrition",
+    "chunk": 2,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "Alimentary Canal",
+    "chunk": 18,
+    "group": 1
+   },
+   {
+    "id": "n3",
+    "label": "Ingestion",
+    "chunk": 26,
+    "group": 1
+   },
+   {
+    "id": "n4",
+    "label": "Salivary Glands",
+    "chunk": 31,
+    "group": 2
+   },
+   {
+    "id": "n5",
+    "label": "Stomach",
+    "chunk": 56,
+    "group": 1
+   },
+   {
+    "id": "n6",
+    "label": "Small Intestine",
+    "chunk": 60,
+    "group": 1
+   },
+   {
+    "id": "n7",
+    "label": "Liver and Pancreas",
+    "chunk": 60,
+    "group": 2
+   },
+   {
+    "id": "n8",
+    "label": "Villi",
+    "chunk": 77,
+    "group": 1
+   },
+   {
+    "id": "n9",
+    "label": "Large Intestine",
+    "chunk": 74,
+    "group": 1
+   },
+   {
+    "id": "n10",
+    "label": "Ruminants",
+    "chunk": 88,
+    "group": 3
+   }
+  ],
+  "links": [
+   {
+    "source": "n1",
+    "target": "n2",
+    "relation": "occurs through",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n2",
+    "target": "n3",
+    "relation": "begins with",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n4",
+    "relation": "involves saliva from",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n2",
+    "target": "n5",
+    "relation": "includes part",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n5",
+    "target": "n6",
+    "relation": "opens into",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n6",
+    "relation": "secrete into",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n6",
+    "target": "n8",
+    "relation": "contain finger-like",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n8",
+    "target": "n6",
+    "relation": "increase absorption in",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n6",
+    "target": "n9",
+    "relation": "leads to",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n1",
+    "target": "n10",
+    "relation": "differs in",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n4",
+    "target": "n2",
+    "relation": "located inside",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n7",
+    "target": "n5",
+    "relation": "located near",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ },
+ "ncert-8-sci-1": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Crop",
+    "chunk": 11,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "Kharif Crops",
+    "chunk": 15,
+    "group": 0
+   },
+   {
+    "id": "n3",
+    "label": "Rabi Crops",
+    "chunk": 16,
+    "group": 0
+   },
+   {
+    "id": "n4",
+    "label": "Agricultural Practices",
+    "chunk": 22,
+    "group": 1
+   },
+   {
+    "id": "n5",
+    "label": "Preparation of Soil",
+    "chunk": 30,
+    "group": 1
+   },
+   {
+    "id": "n6",
+    "label": "Sowing",
+    "chunk": 43,
+    "group": 1
+   },
+   {
+    "id": "n7",
+    "label": "Manure",
+    "chunk": 63,
+    "group": 2
+   },
+   {
+    "id": "n8",
+    "label": "Fertiliser",
+    "chunk": 70,
+    "group": 2
+   },
+   {
+    "id": "n9",
+    "label": "Irrigation",
+    "chunk": 88,
+    "group": 3
+   },
+   {
+    "id": "n10",
+    "label": "Water",
+    "chunk": 85,
+    "group": 3
+   }
+  ],
+  "links": [
+   {
+    "source": "n2",
+    "target": "n1",
+    "relation": "type of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n1",
+    "relation": "type of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n4",
+    "target": "n1",
+    "relation": "needed for",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n5",
+    "target": "n4",
+    "relation": "is part of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n6",
+    "target": "n4",
+    "relation": "is part of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n4",
+    "relation": "is part of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n8",
+    "target": "n4",
+    "relation": "is part of",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n9",
+    "target": "n4",
+    "relation": "is part of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n5",
+    "relation": "mixed before",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n1",
+    "relation": "replenishes nutrients for",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n8",
+    "target": "n1",
+    "relation": "provides nutrients to",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n10",
+    "target": "n9",
+    "relation": "supplied by",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n10",
+    "target": "n1",
+    "relation": "absorbed by plants",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ },
+ "ncert-9-sci-1": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Scientific Models",
+    "chunk": 9,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "Simplifying Details",
+    "chunk": 13,
+    "group": 0
+   },
+   {
+    "id": "n3",
+    "label": "Scientific Language",
+    "chunk": 29,
+    "group": 1
+   },
+   {
+    "id": "n4",
+    "label": "Mathematical Equations",
+    "chunk": 33,
+    "group": 1
+   },
+   {
+    "id": "n5",
+    "label": "Standard SI Units",
+    "chunk": 45,
+    "group": 1
+   },
+   {
+    "id": "n6",
+    "label": "Scientific Laws",
+    "chunk": 51,
+    "group": 2
+   },
+   {
+    "id": "n7",
+    "label": "Scientific Theories",
+    "chunk": 53,
+    "group": 2
+   },
+   {
+    "id": "n8",
+    "label": "Predictions",
+    "chunk": 58,
+    "group": 2
+   },
+   {
+    "id": "n9",
+    "label": "Rough Estimation",
+    "chunk": 81,
+    "group": 3
+   },
+   {
+    "id": "n10",
+    "label": "Critical Examination",
+    "chunk": 56,
+    "group": 2
+   }
+  ],
+  "links": [
+   {
+    "source": "n1",
+    "target": "n2",
+    "relation": "involves ignoring",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n2",
+    "target": "n1",
+    "relation": "simplifies reality in",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n3",
+    "target": "n5",
+    "relation": "uses defined",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n4",
+    "relation": "relies on",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n4",
+    "target": "n3",
+    "relation": "acts as language for",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n5",
+    "target": "n3",
+    "relation": "prevents errors in",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n6",
+    "target": "n8",
+    "relation": "allows making",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n7",
+    "target": "n10",
+    "relation": "undergoes",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n8",
+    "target": "n1",
+    "relation": "tests validity of",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n8",
+    "target": "n6",
+    "relation": "derived from",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n9",
+    "target": "n4",
+    "relation": "checks results of",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n10",
+    "target": "n7",
+    "relation": "ensures reliability of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n8",
+    "relation": "helps generate",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n8",
+    "relation": "supports making",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ },
+ "ncert-10-sci-1": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Chemical Reaction",
+    "chunk": 4,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "Reactants",
+    "chunk": 23,
+    "group": 0
+   },
+   {
+    "id": "n3",
+    "label": "Products",
+    "chunk": 23,
+    "group": 0
+   },
+   {
+    "id": "n4",
+    "label": "Word Equation",
+    "chunk": 22,
+    "group": 1
+   },
+   {
+    "id": "n5",
+    "label": "Chemical Equation",
+    "chunk": 27,
+    "group": 1
+   },
+   {
+    "id": "n6",
+    "label": "Balanced Equation",
+    "chunk": 33,
+    "group": 1
+   },
+   {
+    "id": "n7",
+    "label": "Conservation of Mass",
+    "chunk": 31,
+    "group": 1
+   },
+   {
+    "id": "n8",
+    "label": "Physical States",
+    "chunk": 55,
+    "group": 1
+   },
+   {
+    "id": "n9",
+    "label": "Combination Reaction",
+    "chunk": 72,
+    "group": 2
+   },
+   {
+    "id": "n10",
+    "label": "Exothermic Reaction",
+    "chunk": 78,
+    "group": 2
+   },
+   {
+    "id": "n11",
+    "label": "Respiration",
+    "chunk": 80,
+    "group": 2
+   }
+  ],
+  "links": [
+   {
+    "source": "n1",
+    "target": "n2",
+    "relation": "involves",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n3",
+    "relation": "produces",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n4",
+    "relation": "represented by",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n4",
+    "target": "n5",
+    "relation": "upgraded to",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n5",
+    "target": "n6",
+    "relation": "needs to be",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n6",
+    "target": "n7",
+    "relation": "obeys",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n5",
+    "target": "n8",
+    "relation": "includes",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n9",
+    "relation": "is type of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n9",
+    "target": "n10",
+    "relation": "often releases heat as",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n10",
+    "target": "n11",
+    "relation": "includes process of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n2",
+    "target": "n5",
+    "relation": "written on LHS of",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n5",
+    "relation": "written on RHS of",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ },
+ "ncert-10-sci-2": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Acids and Bases",
+    "chunk": 0,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "Indicators",
+    "chunk": 12,
+    "group": 1
+   },
+   {
+    "id": "n3",
+    "label": "Olfactory Indicators",
+    "chunk": 18,
+    "group": 1
+   },
+   {
+    "id": "n4",
+    "label": "Reaction with Metals",
+    "chunk": 31,
+    "group": 2
+   },
+   {
+    "id": "n5",
+    "label": "Neutralisation Reaction",
+    "chunk": 47,
+    "group": 2
+   },
+   {
+    "id": "n6",
+    "label": "Metallic Oxides",
+    "chunk": 53,
+    "group": 2
+   },
+   {
+    "id": "n7",
+    "label": "Hydrogen Ions",
+    "chunk": 71,
+    "group": 3
+   },
+   {
+    "id": "n8",
+    "label": "Hydroxide Ions",
+    "chunk": 81,
+    "group": 3
+   },
+   {
+    "id": "n9",
+    "label": "Water Solution",
+    "chunk": 77,
+    "group": 3
+   },
+   {
+    "id": "n10",
+    "label": "Exothermic Process",
+    "chunk": 88,
+    "group": 3
+   }
+  ],
+  "links": [
+   {
+    "source": "n1",
+    "target": "n2",
+    "relation": "tested using",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n3",
+    "relation": "detected by",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n4",
+    "relation": "reacts with",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n5",
+    "relation": "undergoes",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n7",
+    "relation": "produce ions",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n8",
+    "relation": "produce ions",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n4",
+    "target": "n5",
+    "relation": "produces salt",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n6",
+    "target": "n1",
+    "relation": "are basic",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n9",
+    "relation": "require water",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n9",
+    "target": "n10",
+    "relation": "causes heat",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n2",
+    "target": "n1",
+    "relation": "identify nature",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n1",
+    "relation": "show change",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ },
+ "ncert-10-sci-3": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "Metals",
+    "chunk": 6,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "Non-metals",
+    "chunk": 27,
+    "group": 0
+   },
+   {
+    "id": "n3",
+    "label": "Physical Properties",
+    "chunk": 3,
+    "group": 1
+   },
+   {
+    "id": "n4",
+    "label": "Malleability",
+    "chunk": 12,
+    "group": 1
+   },
+   {
+    "id": "n5",
+    "label": "Ductility",
+    "chunk": 14,
+    "group": 1
+   },
+   {
+    "id": "n6",
+    "label": "Conductors of Heat",
+    "chunk": 21,
+    "group": 1
+   },
+   {
+    "id": "n7",
+    "label": "Chemical Properties",
+    "chunk": 37,
+    "group": 2
+   },
+   {
+    "id": "n8",
+    "label": "Metal Oxides",
+    "chunk": 51,
+    "group": 2
+   },
+   {
+    "id": "n9",
+    "label": "Amphoteric Oxides",
+    "chunk": 55,
+    "group": 2
+   },
+   {
+    "id": "n10",
+    "label": "Reactivity with Water",
+    "chunk": 78,
+    "group": 2
+   }
+  ],
+  "links": [
+   {
+    "source": "n1",
+    "target": "n3",
+    "relation": "have physical",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n2",
+    "target": "n3",
+    "relation": "have physical",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n1",
+    "target": "n4",
+    "relation": "exhibit property",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n5",
+    "relation": "exhibit property",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n6",
+    "relation": "are good",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n7",
+    "relation": "have chemical",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n8",
+    "relation": "form with oxygen",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n8",
+    "target": "n9",
+    "relation": "include type",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n1",
+    "target": "n10",
+    "relation": "react with",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n4",
+    "relation": "includes property",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n5",
+    "relation": "includes property",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n3",
+    "target": "n6",
+    "relation": "includes property",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n8",
+    "relation": "involves forming",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n10",
+    "relation": "involves reaction",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ },
+ "odisha-10-geo-1": {
+  "nodes": [
+   {
+    "id": "n1",
+    "label": "ଭୂଗୋଳ ଓ ଅର୍ଥନୀତି",
+    "chunk": 1,
+    "group": 0
+   },
+   {
+    "id": "n2",
+    "label": "ପ୍ରାକୃତିକ ସମ୍ପଦ",
+    "chunk": 1,
+    "group": 1
+   },
+   {
+    "id": "n3",
+    "label": "ଜଳବାୟୁ",
+    "chunk": 1,
+    "group": 1
+   },
+   {
+    "id": "n4",
+    "label": "ଅର୍ଥନୈତିକ ଅବସ୍ଥା",
+    "chunk": 1,
+    "group": 2
+   },
+   {
+    "id": "n5",
+    "label": "ମାନଚିତ୍ର",
+    "chunk": 4,
+    "group": 0
+   },
+   {
+    "id": "n6",
+    "label": "ସମ୍ବଲ",
+    "chunk": 9,
+    "group": 1
+   },
+   {
+    "id": "n7",
+    "label": "ଆର୍ଥିକ ବିକାଶ",
+    "chunk": 9,
+    "group": 2
+   },
+   {
+    "id": "n8",
+    "label": "ଭାରତର ସମ୍ବିଧାନ",
+    "chunk": 9,
+    "group": 3
+   },
+   {
+    "id": "n9",
+    "label": "ମୌଳିକ କର୍ତ୍ତବ୍ୟ",
+    "chunk": 10,
+    "group": 3
+   },
+   {
+    "id": "n10",
+    "label": "ପ୍ରାକୃତିକ ପରିବେଶ",
+    "chunk": 15,
+    "group": 1
+   }
+  ],
+  "links": [
+   {
+    "source": "n1",
+    "target": "n2",
+    "relation": "ଅଧ୍ୟୟନ କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n3",
+    "relation": "ଅନ୍ତର୍ଭୁକ୍ତ କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n4",
+    "relation": "ବିଚାର କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n5",
+    "relation": "ବ୍ୟବହାର କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n6",
+    "target": "n2",
+    "relation": "ଅଂଶ ଅଟେ",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n1",
+    "target": "n6",
+    "relation": "ଅନ୍ତର୍ଭୁକ୍ତ କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n1",
+    "target": "n7",
+    "relation": "অন্তৰ্ভୁକ୍ତ କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n7",
+    "target": "n4",
+    "relation": "ସମ୍ପର୍କିତ ଅଟେ",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n8",
+    "target": "n9",
+    "relation": "ଧାରଣ କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n9",
+    "target": "n10",
+    "relation": "ସୁରକ୍ଷା କରେ",
+    "confidence": "EXTRACTED"
+   },
+   {
+    "source": "n10",
+    "target": "n2",
+    "relation": "ସମ୍ପୃକ୍ତ ଅଟେ",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n3",
+    "target": "n10",
+    "relation": "ପ୍ରଭାବିତ କରେ",
+    "confidence": "INFERRED"
+   },
+   {
+    "source": "n5",
+    "target": "n1",
+    "relation": "ସହାୟତା କରେ",
+    "confidence": "EXTRACTED"
+   }
+  ]
+ }
+}

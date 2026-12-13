@@ -34,9 +34,19 @@ The passages are drafts written during the hackathon and need review by a native
 | Gnani | `src/lib/gnani.ts`, `/api/stt` (read-aloud transcription), `/api/tts` (say the word correctly) |
 | Prune | `src/lib/prune.ts`, `/api/exercise`: every LLM call goes through the gateway; the receipt (routed model, tokens saved) is shown in the UI |
 | ArgosX | Input validation on every route, upload size and magic-byte checks, rate limiting, security headers (`next.config.ts`), no audio stored |
-| Graphify | Repository indexed on Graphify and queried through its MCP server; local graph in `graphify-out/`. See below |
+| Graphify | Repository indexed on Graphify and queried through its MCP server; plus an in-product chapter concept map in Graphify's graph shape. See below |
 
 ## Graphify
+
+**In the product: chapter concept map.** Every study chapter has a concept map (8 to 12 concepts, 12 to 14 links) shown
+above the reading passage. Tapping a concept highlights how it connects and jumps to the passage that explains it.
+The data uses Graphify's `graph.json` shape (nodes, links, groups as communities, `EXTRACTED` or `INFERRED` per link),
+(not tested for merging with Graphify graphs). Honest note: the concepts are extracted by an LLM through Prune
+(`scripts/concept-graphs.mjs`, run at build time, output committed in `src/content/concept-graphs.json`), not by
+Graphify's own extractor. Links are marked `INFERRED` when the text does not state them directly. The Odia chapter's map
+was not checked by a native Odia speaker.
+
+**In development:**
 
 Two graphs of this codebase exist:
 
