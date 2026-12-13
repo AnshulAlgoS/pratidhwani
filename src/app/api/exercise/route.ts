@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const result = await chat(buildMessages(lang.label, words), { maxTokens: 250, temperature: 0.4 });
+    const result = await chat(buildMessages(lang.label, words), { maxTokens: 250, temperature: 0.4, feature: "practice-sentences" });
     const sentences = parseSentences(result.content, words);
     if (sentences.length === 0) {
       return NextResponse.json({ sentences: fallbackSentences(words), source: "drill", receipt: result.receipt });

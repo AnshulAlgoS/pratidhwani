@@ -34,14 +34,21 @@ export class PruneError extends Error {
 
 export async function chat(
   messages: { role: "system" | "user" | "assistant"; content: string }[],
-  opts: { maxTokens?: number; temperature?: number } = {},
+  opts: { maxTokens?: number; temperature?: number; feature?: string } = {},
 ): Promise<ChatResult> {
   const key = process.env.PRUNE_API_KEY;
   if (!key) throw new PruneError("PRUNE_API_KEY is not set", 503);
 
   const res = await fetch(`${BASE}/chat/completions`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: {
+      Authorization: `Bearer ${key}`,
+      "Content-Type": "application/json",
+      // Same passage + same task = same answer, so repeat requests are served from Prune's semantic cache.
+      "X-Prune-Cache": "semantic",
+      // Lets the Prune dashboard split spend and receipts by feature.
+      "X-Prune-Feature-Id": opts.feature ?? "general",
+    },
     body: JSON.stringify({
       model: process.env.PRUNE_MODEL || "gemini-3.5-flash-lite",
       messages,
